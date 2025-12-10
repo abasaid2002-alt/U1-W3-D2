@@ -174,7 +174,7 @@
       paintItGreen();
 
       /* ESERCIZIO 9
-               Scrivi una funzione che rimuova l'ultima lettera dall'h1 ogni volta che l'utente lo clicca
+               Scrivi una funzione che rimuova l'ultima lettera dall'h1 ogni volta che parte la funzione
               */
 
       const makeItClickable = function () {
@@ -236,7 +236,18 @@
               Crea una funzione che cambi il colore del h2 con id "changeMyColor" con un colore random ad ogni click ricevuto
             */
 
-      const changeColorWithRandom = function () {};
+      const changeColorWithRandom = function () {
+        const h2 = document.getElementById("changeMyColor");
+        h2.addEventListener("click", function () {
+          const r = Math.floor(Math.random() * 256);
+          const g = Math.floor(Math.random() * 256);
+          const b = Math.floor(Math.random() * 256);
+          const randomColor = `rgb(${r}, ${g}, ${b})`;
+          h2.style.color = randomColor;
+        });
+      };
+
+      changeColorWithRandom();
     </script>
   </body>
 </html>
