@@ -211,13 +211,104 @@
                La tabella avrà 5 elementi e questa struttura: immagine, nome prodotto, quantità, prezzo
             */
 
-      const generateTable = function () {};
+      const generateTable = function () {
+        const tableArea = document.getElementById("tableArea");
+
+        const table = document.createElement("table");
+        table.border = "1";
+
+        const headerRow = document.createElement("tr");
+        const headers = ["Immagine", "Autore", "Quantità", "Prezzo"];
+        headers.forEach((headerText) => {
+          const th = document.createElement("th");
+          th.innerText = headerText;
+          headerRow.appendChild(th);
+        });
+        table.appendChild(headerRow);
+
+        const products = [
+          {
+            img: "https://picsum.photos/id/1018/200/100",
+            author: "Mario Rossi",
+            qty: 70,
+            price: "10€",
+          },
+          {
+            img: "https://picsum.photos/id/1025/200/100",
+            author: "Giulia Bianchi",
+            qty: 25,
+            price: "15€",
+          },
+          {
+            img: "https://picsum.photos/id/1035/200/100",
+            author: "Luca Verdi",
+            qty: 37,
+            price: "20€",
+          },
+          {
+            img: "https://picsum.photos/id/1043/200/100",
+            author: "Sara Montana",
+            qty: 13,
+            price: "25€",
+          },
+          {
+            img: "https://picsum.photos/id/1056/200/100",
+            author: "Paolo Gialli",
+            qty: 53,
+            price: "30€",
+          },
+        ];
+
+        products.forEach((product) => {
+          const row = document.createElement("tr");
+
+          const imgCell = document.createElement("td");
+          const img = document.createElement("img");
+          img.src = product.img;
+          img.alt = product.alt;
+          img.style.width = "100px";
+          imgCell.appendChild(img);
+          row.appendChild(imgCell);
+
+          const authorCell = document.createElement("td");
+          authorCell.innerText = product.author;
+          row.appendChild(authorCell);
+
+          const qtyCell = document.createElement("td");
+          qtyCell.innerText = product.qty;
+          row.appendChild(qtyCell);
+
+          const priceCell = document.createElement("td");
+          priceCell.innerText = product.price;
+          row.appendChild(priceCell);
+
+          table.appendChild(row);
+        });
+
+        tableArea.appendChild(table);
+      };
+
+      generateTable();
 
       /* ESERCIZIO 12
                Crea una funzione che aggiunga una riga alla tabella precedentemente creata e fornisca i dati necessari come parametri
             */
 
-      const addRow = function () {};
+      const addRow = function (imgUrl, author, qty, price) {
+        const table = document.querySelector("#tableArea table");
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+    <td><img src="${imgUrl}" alt="${author}" style="width:100px" /></td>
+    <td>${author}</td>
+    <td>${qty}</td>
+    <td>${price}</td>
+  `;
+
+        table.appendChild(row);
+      };
+
+      addRow("https://picsum.photos/id/1062/200/100", "Rossi Francesco", 10, "18€");
 
       /* ESERCIZIO 14
               Crea una funzione che nasconda le immagini della tabella quando eseguita
