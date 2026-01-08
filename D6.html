@@ -16,6 +16,14 @@
         margin: 0;
       }
 
+      table th {
+        text-align: left;
+      }
+
+      table th:first-of-type {
+        width: 20%;
+      }
+
       body div,
       footer {
         padding: 1rem;
@@ -29,6 +37,10 @@
 
       .myHeading {
         color: #ff00d6;
+      }
+
+      .bgGreen {
+        background-color: #4caf50;
       }
     </style>
   </head>
@@ -71,271 +83,254 @@
     <footer>
       <h3>
         DOM Manipulation is super
-        <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Manipulating_documents">AWESOME!</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Manipulating_documents" target="_blank">AWESOME!</a>
       </h3>
     </footer>
     <script>
       /* ESERCIZIO 1
-               Scrivi una funzione per cambiare il titolo della pagina in qualcos'altro
-            */
+       Scrivi una funzione per cambiare il titolo della pagina in qualcos'altro
+    */
 
       const changeTitle = function () {
-        const h1 = document.querySelector("h1");
-        h1.innerText = "Nuovo titolo della pagina";
+        const title = document.querySelector("h1");
+        title.innerText = "nuovo titolo";
       };
 
       changeTitle();
 
       /* ESERCIZIO 2
-               Scrivi una funzione per aggiungere al titolo della pagina una classe "myHeading"
-            */
+       Scrivi una funzione per aggiungere al titolo della pagina una classe "myHeading"
+    */
 
       const addClassToTitle = function () {
-        const h1 = document.querySelector("h1");
-        h1.classList.add("myHeading");
+        const title = document.querySelector("h1");
+        title.classList.remove("myClass");
+        title.classList.add("myHeading");
       };
-
       addClassToTitle();
 
       /* ESERCIZIO 3
-               Scrivi una funzione che cambi il testo dei p figli di un div
-              */
+       Scrivi una funzione per che cambi il testo dei p figli di un div
+      */
 
       const changePcontent = function () {
         const paragraphs = document.querySelectorAll("div p");
-        paragraphs.forEach((p) => {
-          p.innerText = "Testo modificato nei paragrafi dentro i div.";
-        });
+        for (let i = 0; i < paragraphs.length; i++) {
+          const pEl = paragraphs[i];
+          paragraphs[i].innerText = "nuovo testo!";
+        }
       };
-
       changePcontent();
 
       /* ESERCIZIO 4
-               Scrivi una funzione che cambi la proprietà href di ogni link (tranne quello nel footer) con il valore https://www.google.com
-              */
+       Scrivi una funzione che cambi la proprietà href di ogni link (tranne quello nel footer) con il valore https://www.google.com
+      */
 
       const changeUrls = function () {
         const links = document.querySelectorAll("a:not(footer a)");
-        links.forEach((link) => {
-          link.href = "https://www.google.com";
-        });
+        for (let i = 0; i < links.length; i++) {
+          links[i].href = "https://www.google.com";
+        }
       };
-
       changeUrls();
 
       /* ESERCIZIO 5
-               Scrivi una funzione che aggiunga un nuovo elemento lista alla seconda lista non ordinata
-            */
+       Scrivi una funzione che aggiunga un nuovo elemento lista alla seconda lista non ordinata
+      */
 
-      const addToTheSecond = function () {
-        const secondList = document.getElementById("secondList");
-        const newLi = document.createElement("li");
-        newLi.innerText = "4th";
-        secondList.appendChild(newLi);
+      const addToTheSecond = function (content) {
+        const ul = document.getElementById("secondList");
+        const li = document.createElement("li");
+        li.innerText = content;
+        ul.appendChild(li);
+
+        // OPPURE
+        // ul.innerHTML += `<li>${content}</li>`
       };
-
-      addToTheSecond();
+      addToTheSecond("nuovo elemento");
 
       /* ESERCIZIO 6
-               Scrivi una funzione che aggiunga un paragrafo al primo div
-            */
+       Scrivi una funzione che aggiunga un secondo paragrafo al primo div
+      */
 
-      const addParagraph = function () {
-        const firstDiv = document.querySelector("div");
-        const newP = document.createElement("p");
-        newP.innerText = "Nuovo paragrafo aggiunto al primo div.";
-        firstDiv.appendChild(newP);
+      const addParagraph = function (content) {
+        const div = document.querySelectorAll("div")[0];
+
+        let par = document.createElement("p");
+        par.innerText = content;
+        div.appendChild(par);
+        // OPPURE
+        // div.innerHTML += `<p>${content}</p>`
       };
-
-      addParagraph();
+      addParagraph("nuovo paragrafo");
 
       /* ESERCIZIO 7
-               Scrivi una funzione che faccia scomparire la prima lista non ordinata
-            */
+       Scrivi una funzione che faccia scomparire la prima lista non ordinata
+      */
 
       const hideFirstUl = function () {
-        const firstUl = document.getElementById("firstList");
-        firstUl.style.display = "none";
+        const ul = document.getElementById("firstList");
+        ul.remove();
       };
-
       hideFirstUl();
 
-      /* ESERCIZIO 8
-               Scrivi una funzione che renda verde il background di ogni lista non ordinata
-              */
+      /* ESERCIZIO 8 
+       Scrivi una funzione che renda verde il background di ogni lista non ordinata
+      */
 
       const paintItGreen = function () {
-        const allUls = document.querySelectorAll("ul");
-        allUls.forEach((ul) => {
-          ul.style.backgroundColor = "green";
-        });
+        const uls = document.querySelectorAll("ul");
+        for (let i = 0; i < uls.length; i++) {
+          uls[i].classList.add("bgGreen");
+        }
       };
 
       paintItGreen();
 
       /* ESERCIZIO 9
-               Scrivi una funzione che rimuova l'ultima lettera dall'h1 ogni volta che parte la funzione
-              */
+       Scrivi una funzione che rimuova l'ultima lettera dall'h1 ogni volta che l'utente lo clicca
+      */
 
       const makeItClickable = function () {
-        const h1 = document.querySelector("h1");
-        const currentText = h1.innerText;
-
-        if (currentText.length > 0) {
-          h1.innerText = currentText.slice(0, -1);
-        }
+        const title = document.querySelector("h1");
+        title.onclick = function () {
+          title.classList.toggle("myHeading");
+        };
       };
-
-      makeItClickable();
       makeItClickable();
 
       /* ESERCIZIO 10
-               Crea una funzione che, al click sul footer, riveli l'URL del link interno come contenuto di un alert()
-              */
+       Crea una funzione che, al click sul footer, riveli l'URL del link interno come contenuto di un alert()
+       Fai in modo che il cursore si trasformi in puntatore quando sopra al footer (tramite proprietà CSS)
+    */
 
-      const revealFooterLink = function () {
-        const footerLinks = document.querySelectorAll("footer a");
+      const revealFooterLink = function (content) {
+        const footer = document.querySelector("footer");
+        footer.style.cursor = "pointer";
+        footer.onclick = function () {
+          const link = document.querySelector("footer a");
+          const URL = link.getAttribute("href");
 
-        footerLinks.forEach((link) => {
-          link.addEventListener("click", function (event) {
-            event.preventDefault();
-            alert(link.href);
-          });
-        });
+          alert(URL);
+        };
       };
-
       revealFooterLink();
 
       /* ESERCIZIO 11
-               Crea una funzione che crei una tabella nell'elemento con id "tableArea".
-               La tabella avrà 5 elementi e questa struttura: immagine, nome prodotto, quantità, prezzo
-            */
+       Crea una funzione che crei una tabella nell'elemento con id "tableArea". 
+       La tabella avrà 5 elementi e questa struttura: immagine, nome prodotto, quantità, prezzo
+    */
 
       const generateTable = function () {
-        const tableArea = document.getElementById("tableArea");
-
+        const container = document.getElementById("tableArea");
         const table = document.createElement("table");
-        table.border = "1";
+        table.style.width = "100%";
 
-        const headerRow = document.createElement("tr");
-        const headers = ["Immagine", "Autore", "Quantità", "Prezzo"];
-        headers.forEach((headerText) => {
-          const th = document.createElement("th");
-          th.innerText = headerText;
-          headerRow.appendChild(th);
-        });
-        table.appendChild(headerRow);
+        const firstRow = document.createElement("tr");
 
-        const products = [
-          {
-            img: "https://picsum.photos/id/1018/200/100",
-            author: "Mario Rossi",
-            qty: 70,
-            price: "10€",
-          },
-          {
-            img: "https://picsum.photos/id/1025/200/100",
-            author: "Giulia Bianchi",
-            qty: 25,
-            price: "15€",
-          },
-          {
-            img: "https://picsum.photos/id/1035/200/100",
-            author: "Luca Verdi",
-            qty: 37,
-            price: "20€",
-          },
-          {
-            img: "https://picsum.photos/id/1043/200/100",
-            author: "Sara Montana",
-            qty: 13,
-            price: "25€",
-          },
-          {
-            img: "https://picsum.photos/id/1056/200/100",
-            author: "Paolo Gialli",
-            qty: 53,
-            price: "30€",
-          },
+        const thImage = document.createElement("th");
+        thImage.innerText = "Immagine";
+        const thProduct = document.createElement("th");
+        thProduct.innerText = "Prodotto";
+        const thQuantity = document.createElement("th");
+        thQuantity.innerText = "Quantità";
+        const thPrice = document.createElement("th");
+        thPrice.innerText = "Prezzo";
+
+        const images = [
+          "https://m.media-amazon.com/images/I/81yJf4K+L1L._AC_SY450_.jpg",
+          "https://m.media-amazon.com/images/I/61MRTh9xotL._AC_SX679_.jpg",
+          "https://www.tradeinn.com/f/13805/138054505/samsung-smartphone-galaxy-s21-5g-8gb-128gb-6.2.jpg",
+          "https://i01.appmifile.com/v1/MI_18455B3E4DA706226CF7535A58E875F0267/pms_1661333885.70133010!500x500.png",
+          "https://tomatosmartphone.it/wp-content/uploads/2022/06/EU-IN_Green.png",
         ];
 
-        products.forEach((product) => {
-          const row = document.createElement("tr");
+        firstRow.appendChild(thImage);
+        firstRow.appendChild(thProduct);
+        firstRow.appendChild(thQuantity);
+        firstRow.appendChild(thPrice);
+        table.appendChild(firstRow);
 
-          const imgCell = document.createElement("td");
-          const img = document.createElement("img");
-          img.src = product.img;
-          img.alt = product.alt;
-          img.style.width = "100px";
-          imgCell.appendChild(img);
-          row.appendChild(imgCell);
+        for (let i = 0; i < images.length; i++) {
+          const newRow = document.createElement("tr");
 
-          const authorCell = document.createElement("td");
-          authorCell.innerText = product.author;
-          row.appendChild(authorCell);
+          const tdImage = document.createElement("td");
+          tdImage.innerHTML = `<img src=${images[i]} alt="smartphone" height="200" />`;
+          const tdProduct = document.createElement("td");
+          tdProduct.innerText = "Smartphone";
+          const tdQuantity = document.createElement("td");
+          tdQuantity.innerText = Math.floor(Math.random() * 50);
+          const tdPrice = document.createElement("td");
+          tdPrice.innerText = Math.floor(Math.random() * 500) + "€";
 
-          const qtyCell = document.createElement("td");
-          qtyCell.innerText = product.qty;
-          row.appendChild(qtyCell);
+          newRow.appendChild(tdImage);
+          newRow.appendChild(tdProduct);
+          newRow.appendChild(tdQuantity);
+          newRow.appendChild(tdPrice);
+          table.appendChild(newRow);
+        }
 
-          const priceCell = document.createElement("td");
-          priceCell.innerText = product.price;
-          row.appendChild(priceCell);
-
-          table.appendChild(row);
-        });
-
-        tableArea.appendChild(table);
+        container.appendChild(table);
       };
 
       generateTable();
 
       /* ESERCIZIO 12
-               Crea una funzione che aggiunga una riga alla tabella precedentemente creata e fornisca i dati necessari come parametri
-            */
+       Crea una funzione che aggiunga una riga alla tabella precedentemente creata e fornisca i dati necessari come parametri
+    */
 
-      const addRow = function (imgUrl, author, qty, price) {
-        const table = document.querySelector("#tableArea table");
-        const row = document.createElement("tr");
+      const addRow = function (imgUrl, productName, quantity, price) {
+        const table = document.querySelector("table");
 
-        row.innerHTML = `
-    <td><img src="${imgUrl}" alt="${author}" style="width:100px" /></td>
-    <td>${author}</td>
-    <td>${qty}</td>
-    <td>${price}</td>
-  `;
+        const newRow = document.createElement("tr");
 
-        table.appendChild(row);
+        const tdImage = document.createElement("td");
+        tdImage.innerHTML = `<img src=${imgUrl} alt="smartphone" height="200" />`;
+        const tdProduct = document.createElement("td");
+        tdProduct.innerText = productName;
+        const tdQuantity = document.createElement("td");
+        tdQuantity.innerText = quantity;
+        const tdPrice = document.createElement("td");
+        tdPrice.innerText = price + "€";
+
+        newRow.appendChild(tdImage);
+        newRow.appendChild(tdProduct);
+        newRow.appendChild(tdQuantity);
+        newRow.appendChild(tdPrice);
+        table.appendChild(newRow);
       };
 
-      addRow("https://picsum.photos/id/1062/200/100", "Rossi Francesco", 10, "18€");
+      addRow("https://data.wikomobile.com/documents/images/IT/dbd2f986d94529fc20c0864e2c5c978c.jpg", "Wiko", 10, 200);
 
       /* ESERCIZIO 14
-              Crea una funzione che nasconda le immagini della tabella quando eseguita
-            */
+      Crea una funzione che nasconda le immagini della tabella quando eseguita
+    */
 
       const hideAllImages = function () {
-        const images = document.querySelectorAll("#tableArea table img");
-        images.forEach((img) => {
-          img.style.display = "none";
-        });
+        const images = document.querySelectorAll("img");
+        for (let i = 0; i < images.length; i++) {
+          images[i].style.display = "none";
+        }
       };
 
-      hideAllImages();
+      // hideAllImages()
 
       /* EXTRA ESERCIZIO 15
-              Crea una funzione che cambi il colore del h2 con id "changeMyColor" con un colore random ad ogni click ricevuto
-            */
+      Crea una funzione che cambi il colore del h2 con id "changeMyColor" con un colore random ad ogni click ricevuto
+    */
 
       const changeColorWithRandom = function () {
-        const h2 = document.getElementById("changeMyColor");
-        h2.addEventListener("click", function () {
-          const r = Math.floor(Math.random() * 256);
-          const g = Math.floor(Math.random() * 256);
-          const b = Math.floor(Math.random() * 256);
-          const randomColor = `rgb(${r}, ${g}, ${b})`;
-          h2.style.color = randomColor;
-        });
+        let elementToChange = document.getElementById("changeMyColor");
+        elementToChange.onclick = function () {
+          const red = Math.round(Math.random() * 255);
+          const green = Math.round(Math.random() * 255);
+          const blue = Math.round(Math.random() * 255);
+
+          const randomColor = `rgb(${red},${green},${blue})`;
+          elementToChange.style.userSelect = "none"; // elimina la possibilità di selezionare il testo, per non nasconderne il colore
+          elementToChange.style.cursor = "pointer"; // cursore a puntatore
+          elementToChange.style.color = randomColor;
+        };
       };
 
       changeColorWithRandom();
